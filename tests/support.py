@@ -193,6 +193,9 @@ class Event:
     def get_messages(self):
         return self.messages
 
+    def get_ui_interaction(self):
+        return None
+
     def get_message_str(self):
         return self.text
 

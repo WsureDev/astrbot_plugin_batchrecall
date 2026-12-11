@@ -52,7 +52,7 @@ def source_transport():
         "Event": RawEvent,
         "asyncio": asyncio,
     }
-    for name in ("Image", "File", "Node", "Nodes", "Video"):
+    for name in ("Image", "File", "Node", "Nodes", "Video", "ActionRow", "Button"):
         namespace[name] = type(name, (), {})
     actual = methods(path, "AiocqhttpMessageEvent", names, namespace)
     originals = {name: QQEvent.__dict__.get(name) for name in names}

@@ -1,7 +1,7 @@
 name: astrbot_plugin_batchrecall
 display_name: 批量撤回
 desc: 【仅QQ】引用、编号、批量及自动撤回；兼容框架 TTS，记录实际发送回执并核对撤回通知。
-version: v1.2.0
+version: v1.2.1
 author: Shell
 repo: https://github.com/WsureDev/astrbot_plugin_batchrecall
-astrbot_version: ">=4.28,<4.30"
+astrbot_version: ">=4.28"

@@ -4,6 +4,7 @@ import asyncio
 import inspect
 import os
 import unittest
+from contextlib import aclosing, nullcontext
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -20,11 +21,15 @@ class SourcePipelineTests(unittest.IsolatedAsyncioTestCase):
             root = root / "astrbot"
         namespace = {
             "inspect": inspect,
+            "aclosing": aclosing,
+            "FILTERS": [],
+            "UIInteraction": type("UIInteraction", (), {}),
+            "plugin_scope": lambda plugin_id: nullcontext(),
             "logger": LOGGER,
             "MessageEventResult": MessageChain,
             "CommandResult": type("CommandResult", (), {}),
             "ProviderRequest": type("ProviderRequest", (), {}),
-            "star_map": {"test": SimpleNamespace(name="test")},
+            "star_map": {"test": SimpleNamespace(name="test", display_name="test", plugin_id="test")},
         }
         methods(
             root / "core/pipeline/context_utils.py", "call_handler", None, namespace
@@ -62,7 +67,10 @@ class SourcePipelineTests(unittest.IsolatedAsyncioTestCase):
                 handler_module_path="test",
                 handler_name="on_message",
                 event_filters=[],
+                event_type=SimpleNamespace(name="test"),
+                extras_configs={},
             )
+            event.trace = SimpleNamespace(record=lambda *args, **kwargs: None)
             event.set_extra("activated_handlers", [handler])
             stage = process_type()
             stage.ctx = SimpleNamespace(
